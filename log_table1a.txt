@@ -1,0 +1,14 @@
+amp 0.40  s4 4.63  mu 0.0072  pi1 0.1838  pi2 0.5874  | maxabs  80.0  printed 100.0  corrected 100.0
+amp 0.43  s4 4.82  mu 0.0159  pi1 0.1644  pi2 0.5514  | maxabs  45.3  printed 100.0  corrected 100.0
+amp 0.45  s4 4.94  mu 0.0304  pi1 0.1515  pi2 0.5278  | maxabs  64.5  printed 100.0  corrected 100.0
+amp 0.48  s4 5.12  mu 0.0509  pi1 0.1324  pi2 0.4930  | maxabs  86.9  printed 100.0  corrected 100.0
+amp 0.50  s4 5.22  mu 0.0638  pi1 0.1199  pi2 0.4703  | maxabs  95.1  printed 100.0  corrected 100.0
+amp 0.55  s4 5.46  mu 0.0933  pi1 0.0896  pi2 0.4159  | maxabs  99.7  printed 100.0  corrected 100.0
+amp 0.60  s4 5.68  mu 0.1192  pi1 0.0610  pi2 0.3650  | maxabs 100.0  printed 100.0  corrected 100.0
+amp 0.65  s4 5.86  mu 0.1422  pi1 0.0343  pi2 0.3179  | maxabs 100.0  printed  99.8  corrected 100.0
+amp 0.70  s4 6.03  mu 0.1625  pi1 0.0098  pi2 0.2746  | maxabs 100.0  printed  79.3  corrected 100.0
+amp 0.73  s4 6.12  mu 0.1736  pi1 0.0040  pi2 0.2505  | maxabs 100.0  printed  64.0  corrected 100.0
+amp 0.75  s4 6.17  mu 0.1805  pi1 0.0128  pi2 0.2352  | maxabs 100.0  printed  88.5  corrected 100.0
+amp 0.80  s4 6.30  mu 0.1965  pi1 0.0335  pi2 0.1992  | maxabs 100.0  printed  99.9  corrected 100.0
+
+conc seed 7; noise floor s4 = 1.378   -> benchmark_table1.csv written

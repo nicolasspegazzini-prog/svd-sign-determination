@@ -1,0 +1,55 @@
+X (49, 625)   negative entries 5.2%   min -0.0079  max 1.9207
+
+sigma is not identifiable to better than ~2x; profile over truncation rank:
+         estimator   r  r_over_n     sigma  ratio_to_mp       E               defined
+  Marchenko-Pastur NaN       NaN 0.0008261            1 0.02644       [1, 2, 3, 4, 5]
+channel-difference   2   0.04082  0.000881        1.066 0.02819       [1, 2, 3, 4, 5]
+channel-difference   3   0.06122 0.0007795       0.9435 0.02494       [1, 2, 3, 4, 5]
+channel-difference   4   0.08163 0.0007541       0.9129 0.02413       [1, 2, 3, 4, 5]
+channel-difference   5     0.102 0.0006588       0.7974 0.02108       [1, 2, 3, 4, 5]
+channel-difference   6    0.1224 0.0006128       0.7417 0.01961       [1, 2, 3, 4, 5]
+channel-difference   8    0.1633 0.0004765       0.5768 0.01525 [1, 2, 3, 4, 5, 6, 7]
+channel-difference  10    0.2041 0.0004521       0.5473 0.01447 [1, 2, 3, 4, 5, 6, 7]
+channel-difference  12    0.2449  0.000428       0.5181  0.0137 [1, 2, 3, 4, 5, 6, 7]
+
+TABULATED BELOW: Marchenko-Pastur estimate, ||E||_2 = 0.026435
+blocks: k1 | k2 | k3 | k4 | k5 | k6-k8
+
+partition sweep
+criterion      setting                             partition
+    ratio rel_tol=0.10 k1 | k2 | k3 | k4 | k5 | k6 | k7 | k8
+    ratio rel_tol=0.20        k1 | k2 | k3 | k4 | k5 | k6-k8
+    ratio rel_tol=0.30        k1 | k2 | k3 | k4 | k5 | k6-k8
+noise gap        C=0.5 k1 | k2 | k3 | k4 | k5 | k6 | k7 | k8
+noise gap          C=1        k1 | k2 | k3 | k4 | k5 | k6-k8
+noise gap          C=2        k1 | k2 | k3 | k4 | k5 | k6-k8
+
+ k      s  gap_over_noise  s_over_noise  above_noise  resolved  defined    nu    mu   pi1   pi2  pi_left  pi_right  mu_rec  maxabs_rel  bro_printed_rel  bro_corrected_rel maxabs_vs_corrected
+ 1 49.888        1665.193      1887.174         True      True     True 0.034 0.997 1.000 1.000    1.000     1.000     NaN       1.000            1.000              1.000               agree
+ 2  5.868         200.505       221.981         True      True     True 0.101 0.214 0.275 0.808    0.808     0.275     NaN       1.000            1.000              1.000               agree
+ 3  0.568          10.372        21.476         True      True     True 0.309 0.035 0.158 0.237    0.237     0.158   0.201       1.000           -1.000              1.000               agree
+ 4  0.294           4.992        11.103         True      True     True 0.312 0.037 0.321 0.359    0.359     0.321   0.056       1.000           -1.000              1.000               agree
+ 5  0.162           2.230         6.112         True      True     True 0.405 0.497 0.076 0.355    0.355     0.076     NaN       1.000            1.000              1.000               agree
+ 6  0.103           0.635         3.881         True     False    False   NaN   NaN   NaN   NaN      NaN       NaN     NaN         NaN              NaN                NaN           undefined
+ 7  0.086           0.581         3.246         True     False    False   NaN   NaN   NaN   NaN      NaN       NaN     NaN         NaN              NaN                NaN           undefined
+ 8  0.070           0.383         2.665         True     False    False   NaN   NaN   NaN   NaN      NaN       NaN     NaN         NaN              NaN                NaN           undefined
+components with no individually defined singular vector: [6, 7, 8] -- diagnostics for these are NaN by construction
+
+ k  defined  hf_obs_time  hf_spec
+ 1     True        0.014    0.007
+ 2     True        0.009    0.011
+ 3     True        0.014    0.017
+ 4     True        0.115    0.018
+ 5     True        1.051    0.156
+ 6    False          NaN      NaN
+ 7    False          NaN      NaN
+ 8    False          NaN      NaN
+  hf white-noise null  n=49 (0.734, 1.005, 1.272)   n=625 (0.925, 1.001, 1.079)
+
+non-negativity violations, largest 0.00790 of max 1.9207 (0.41% of scale)
+ wn_high  wn_low  n_channels  n_negatives
+  1803.2  1745.3          31          835
+  1737.6  1733.8           3            3
+  1691.3  1691.3           1            1
+  1675.9  1621.9          29          760
+  1598.8  1596.8           2            3

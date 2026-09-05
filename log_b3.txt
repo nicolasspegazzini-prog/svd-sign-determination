@@ -1,0 +1,13 @@
+seed 1 amp 0.35  s = [73.394 23.471 14.705  3.994  0.   ]
+reference v4 (max-magnitude oriented): i+=201 a+=0.18081  i-=184 a-=0.17945  mu=0.00377
+tau = sigma/s4 = 0.01502;  median first-order sd = 0.01499;  first-order sd at i+ 0.01425, at i- 0.01474
+handoff predictor sum_(j!=4) v_ji^2:  i+ 0.07442  i- 0.00523
+n+ = entries with v > a+ - tau: 4;  n- = entries with v < -a- + tau: 9
+stream  sd(v'i+)  sd(v'i-)  P(|i+|>|i-|)  P(argmax=i+)  P(argmax=i-)  P(argmax in -lobe)  agree
+  11    0.01336   0.01440    0.580        0.128        0.115         0.715        0.285
+  22    0.01376   0.01441    0.547        0.160        0.105         0.675        0.325
+  33    0.01239   0.01388    0.507        0.087        0.115         0.723        0.278
+  44    0.01452   0.01491    0.500        0.142        0.130         0.700        0.300
+  55    0.01428   0.01416    0.465        0.142        0.155         0.698        0.302
+MEAN    0.01366   0.01435    0.520        0.132        0.124         0.702        0.298
+argmax at i+ or i-: 25.6%;  negative lobe wins: 70.2%;  agreement: 29.8%  (sum 100.0%)

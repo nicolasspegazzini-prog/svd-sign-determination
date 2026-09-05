@@ -1,0 +1,119 @@
+D: (206, 351)  strictly non-negative True  matches published Table 2: True
+M: (208, 351)  strictly non-negative True  matches published Table 2: True
+
+sigma profile for D (sigma not identifiable to better than ~2x):
+         estimator   r  r_over_n     sigma  ratio_to_mp        E                  defined
+  Marchenko-Pastur NaN       NaN 9.343e-05            1 0.003092 [1, 2, 3, 4, 5, 6, 7, 8]
+channel-difference   2  0.009709 0.0005855        6.267  0.01937             [1, 2, 3, 4]
+channel-difference   3   0.01456  0.000385         4.12  0.01274       [1, 2, 3, 4, 5, 6]
+channel-difference   4   0.01942 0.0003591        3.844  0.01188       [1, 2, 3, 4, 5, 6]
+channel-difference   5   0.02427 0.0003564        3.815  0.01179       [1, 2, 3, 4, 5, 6]
+channel-difference   8   0.03883 0.0003325        3.559    0.011       [1, 2, 3, 4, 5, 6]
+channel-difference  12   0.05825  0.000302        3.233 0.009994       [1, 2, 3, 4, 5, 6]
+
+sigma profile for M (sigma not identifiable to better than ~2x):
+         estimator   r  r_over_n     sigma  ratio_to_mp        E                  defined
+  Marchenko-Pastur NaN       NaN 9.397e-05            1 0.003116 [1, 2, 3, 4, 5, 6, 7, 8]
+channel-difference   2  0.009615  0.001142        12.15  0.03787       [1, 2, 3, 4, 5, 6]
+channel-difference   3   0.01442 0.0005932        6.313  0.01967       [1, 2, 3, 4, 5, 6]
+channel-difference   4   0.01923 0.0005262          5.6  0.01745       [1, 2, 3, 4, 5, 6]
+channel-difference   5   0.02404 0.0003849        4.096  0.01276       [1, 2, 3, 4, 5, 6]
+channel-difference   8   0.03846 0.0003374        3.591  0.01119       [1, 2, 3, 4, 5, 6]
+channel-difference  12   0.05769 0.0003066        3.263  0.01017       [1, 2, 3, 4, 5, 6]
+
+TABULATED BELOW: Marchenko-Pastur, ||E||_D 0.0030915  ||E||_M 0.0031157
+
+--- D (reaction only, rank deficient) ---
+ k       s  gap_over_noise  s_over_noise  above_noise  resolved  defined    nu    mu   pi1   pi2  pi_left  pi_right  mu_rec  hf_spec  hf_obs  bro_printed_rel  bro_corrected_rel maxabs_vs_corrected
+ 1 100.389       30932.698     32472.672         True      True     True 0.000 1.000 1.000 1.000    1.000     1.000     NaN    0.001   0.067            1.000              1.000               agree
+ 2   4.761        1429.233      1539.974         True      True     True 0.450 0.429 0.243 0.563    0.563     0.243     NaN    0.022   0.000            1.000              1.000               agree
+ 3   0.342          57.109       110.741         True      True     True 0.407 0.051 0.124 0.183    0.183     0.124   0.192    0.119   0.206            1.000             -1.000            disagree
+ 4   0.166          18.426        53.632         True      True     True 0.342 0.369 0.249 0.249    0.245     0.249   0.009    0.052   0.018           -1.000             -1.000            disagree
+ 5   0.109           6.125        35.207         True      True     True 0.499 0.305 0.207 0.764    0.764     0.207     NaN    0.019   0.048            1.000              1.000               agree
+ 6   0.090           6.125        29.082         True      True     True 0.356 0.350 0.245 0.260    0.260     0.245   0.030    0.123   0.207           -1.000              1.000               agree
+ 7   0.052           3.169        16.800         True      True     True 0.387 0.102 0.069 0.206    0.206     0.069   0.499    0.090   0.704           -1.000              1.000               agree
+ 8   0.042           3.169        13.631         True      True     True 0.476 0.497 0.553 0.774    0.774     0.553     NaN    0.050   0.278            1.000              1.000               agree
+
+--- M (augmented with the two reagent spectra) ---
+ k       s  gap_over_noise  s_over_noise  above_noise  resolved  defined    nu    mu   pi1   pi2  pi_left  pi_right  mu_rec  hf_spec  hf_obs  bro_printed_rel  bro_corrected_rel maxabs_vs_corrected
+ 1 100.681       30756.161     32313.737         True      True     True 0.000 1.000 1.000 1.000    1.000     1.000     NaN    0.001   0.259            1.000              1.000               agree
+ 2   4.853         883.113      1557.576         True      True     True 0.433 0.442 0.256 0.562    0.562     0.256     NaN    0.023   0.070            1.000              1.000               agree
+ 3   2.101         555.048       674.462         True      True     True 0.399 0.216 0.628 0.628    0.212     0.628     NaN    0.016   0.959            1.000              1.000               agree
+ 4   0.372          17.588       119.414         True      True     True 0.436 0.066 0.632 0.632    0.428     0.632   0.193    0.042   0.443           -1.000             -1.000            disagree
+ 5   0.317          17.588       101.826         True      True     True 0.481 0.095 0.091 0.091    0.071     0.091   0.122    0.093   0.290            1.000              1.000               agree
+ 6   0.165          23.854        53.058         True      True     True 0.353 0.368 0.270 0.270    0.219     0.270   0.104    0.052   0.031           -1.000             -1.000            disagree
+ 7   0.091           2.042        29.204         True      True     True 0.430 0.050 0.276 0.276    0.265     0.276     NaN    0.037   0.098           -1.000             -1.000            disagree
+ 8   0.085           2.042        27.161         True      True     True 0.376 0.351 0.251 0.251    0.173     0.251   0.183    0.121   0.213           -1.000             -1.000            disagree
+
+--- singular values, index-aligned ---
+ k     s_D     s_M
+ 1 100.389 100.681
+ 2   4.761   4.853
+ 3   0.342   2.101
+ 4   0.166   0.372
+ 5   0.109   0.317
+ 6   0.090   0.165
+ 7   0.052   0.091
+ 8   0.042   0.085
+
+--- overlap |<v_Dk, v_Mj>| ---
+      M1    M2    M3    M4    M5    M6    M7    M8
+D1 1.000 0.000 0.001 0.000 0.000 0.000 0.000 0.000
+D2 0.001 0.999 0.043 0.011 0.006 0.000 0.001 0.000
+D3 0.000 0.012 0.238 0.565 0.790 0.007 0.009 0.002
+D4 0.000 0.003 0.059 0.037 0.053 0.996 0.015 0.001
+D5 0.000 0.007 0.003 0.470 0.342 0.047 0.770 0.257
+D6 0.000 0.012 0.305 0.097 0.028 0.022 0.341 0.882
+D7 0.000 0.008 0.185 0.037 0.030 0.012 0.015 0.098
+D8 0.000 0.004 0.032 0.145 0.112 0.012 0.149 0.063
+
+--- noise scale: ||E||_2  D 0.003092   M 0.003116 ---
+
+  partition sweep, D
+criterion      setting                             partition
+    ratio rel_tol=0.10 D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8
+    ratio rel_tol=0.20     D1 | D2 | D3 | D4 | D5-D6 | D7-D8
+    ratio rel_tol=0.30     D1 | D2 | D3 | D4 | D5-D6 | D7-D8
+noise gap        C=0.5 D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8
+noise gap          C=1 D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8
+noise gap          C=2 D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8
+
+  partition sweep, M
+criterion      setting                             partition
+    ratio rel_tol=0.10   M1 | M2 | M3 | M4 | M5 | M6 | M7-M8
+    ratio rel_tol=0.20     M1 | M2 | M3 | M4-M5 | M6 | M7-M8
+    ratio rel_tol=0.30     M1 | M2 | M3 | M4-M5 | M6 | M7-M8
+noise gap        C=0.5 M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8
+noise gap          C=1 M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8
+noise gap          C=2 M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8
+
+--- blocks used (noise gap, C = 1) ---
+  D: D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8
+  M: M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8
+
+--- D components, M side resolved to blocks ---
+ k_D     s_D D_block  D_degenerate M_block_best  c_best  defined  closure  captured  spread                top3_blocks  mu_D  pi1_D  pi2_D
+   1 100.389      D1         False           M1   1.000     True    1.000     1.000   1.000 M1:1.000 M3:0.001 M2:0.000 1.000  1.000  1.000
+   2   4.761      D2         False           M2   0.999     True    1.000     1.000   1.004 M2:0.999 M3:0.043 M4:0.011 0.429  0.243  0.563
+   3   0.342      D3         False           M5   0.790     True    1.000     1.000   2.022 M5:0.790 M4:0.565 M3:0.238 0.051  0.124  0.183
+   4   0.166      D4         False           M6   0.996     True    1.000     1.000   1.016 M6:0.996 M3:0.059 M5:0.053 0.369  0.249  0.249
+   5   0.109      D5         False           M7   0.770     True    1.000     1.000   2.384 M7:0.770 M4:0.470 M5:0.342 0.305  0.207  0.764
+   6   0.090      D6         False           M8   0.882     True    1.000     0.999   1.587 M8:0.882 M7:0.341 M3:0.305 0.350  0.245  0.260
+   7   0.052      D7         False           M3   0.185     True    1.000     0.216   1.714 M3:0.185 M8:0.098 M4:0.037 0.102  0.069  0.206
+   8   0.042      D8         False           M7   0.149     True    1.000     0.247   3.347 M7:0.149 M4:0.145 M5:0.112 0.497  0.553  0.774
+
+--- block against block, both sides resolved ---
+D_block  dim_D     s_D M_block_best M_block_assign  dim_M     s_M  defined  agree  mean_energy cos_principal  captured  spread  mu_D  mu_M pi1_D pi1_M pi2_D pi2_M
+     D1      1   100.4           M1             M1      1   100.7     True   True        1.000         1.000     1.000   1.000 1.000 1.000 1.000 1.000 1.000 1.000
+     D2      1   4.761           M2             M2      1   4.853     True   True        0.998         0.999     1.000   1.004 0.429 0.442 0.243 0.256 0.563 0.562
+     D3      1  0.3424           M5             M5      1  0.3173     True   True        0.624         0.790     1.000   2.022 0.051 0.095 0.124 0.091 0.183 0.091
+     D4      1  0.1658           M6             M6      1  0.1653     True   True        0.992         0.996     1.000   1.016 0.369 0.368 0.249 0.270 0.249 0.270
+     D5      1  0.1088           M7             M7      1 0.09099     True   True        0.593         0.770     1.000   2.384 0.305 0.050 0.207 0.276 0.764 0.276
+     D6      1 0.08991           M8             M8      1 0.08463     True   True        0.779         0.882     0.999   1.587 0.350 0.351 0.245 0.251 0.260 0.251
+     D7      1 0.05194           M3             M3      1   2.101     True   True        0.034         0.185     0.216   1.714 0.102 0.216 0.069 0.628 0.206 0.628
+     D8      1 0.04214           M7             M4      1  0.3721     True  False        0.021         0.145     0.247   3.347 0.497 0.066 0.553 0.632 0.774 0.632
+
+block assignment ambiguous (argmax != one-to-one): ['D8']
+D components inside a degeneracy block, not individually defined: none
+
+hf white-noise null  n=206 (0.868, 1.0, 1.139)   n=351 (0.895, 1.0, 1.108)

@@ -1,0 +1,30 @@
+seed   7 low_mu     amp 0.400 gap/E 3.16 mu 0.0072 pi1 0.1838 pi2 0.5874 mu_rec nan | maxabs  80.3  printed 100.0  corrected 100.0
+seed   7 low_pi1    amp 0.725 gap/E 4.22 mu 0.1718 pi1 0.0018 pi2 0.2545 mu_rec 0.9861 | maxabs 100.0  printed  56.9  corrected 100.0
+seed   7 low_pi2    amp 0.975 gap/E 4.61 mu 0.2404 pi1 0.0931 pi2 0.0973 mu_rec 0.0224 | maxabs 100.0  printed 100.0  corrected  71.8
+seed   7 low_mu_rec amp 0.975 gap/E 4.61 mu 0.2404 pi1 0.0931 pi2 0.0973 mu_rec 0.0224 | maxabs 100.0  printed 100.0  corrected  71.8
+seed  42 low_mu     amp 0.425 gap/E 2.85 mu 0.0063 pi1 0.0334 pi2 0.5896 mu_rec 0.8928 | maxabs  78.7  printed  95.8  corrected 100.0
+seed  42 low_pi1    amp 0.350 gap/E 2.51 mu 0.0645 pi1 0.0026 pi2 0.6708 mu_rec nan | maxabs  98.3  printed  59.3  corrected 100.0
+seed  42 low_pi2    amp 0.925 gap/E 4.05 mu 0.2082 pi1 0.1887 pi2 0.1887 mu_rec 0.0365 | maxabs 100.0  printed 100.0  corrected  75.3
+seed  42 low_mu_rec amp 0.900 gap/E 4.02 mu 0.2021 pi1 0.1837 pi2 0.1895 mu_rec 0.0156 | maxabs 100.0  printed 100.0  corrected  69.3
+seed   1 low_mu     amp 0.350 gap/E 2.80 mu 0.0038 pi1 0.0388 pi2 0.5730 mu_rec nan | maxabs  29.8  printed  99.6  corrected 100.0
+seed   1 low_pi1    amp 0.400 gap/E 3.03 mu 0.0444 pi1 0.0098 pi2 0.5062 mu_rec 0.9618 | maxabs  76.3  printed  74.3  corrected 100.0
+seed   1 low_pi2    amp 0.700 gap/E 3.84 mu 0.1966 pi1 0.2065 pi2 0.2065 mu_rec 0.0169 | maxabs 100.0  printed 100.0  corrected  57.1
+seed   1 low_mu_rec amp 0.700 gap/E 3.84 mu 0.1966 pi1 0.2065 pi2 0.2065 mu_rec 0.0169 | maxabs 100.0  printed 100.0  corrected  57.1
+seed   2 low_mu     amp 0.300 gap/E 2.43 mu 0.0243 pi1 0.1270 pi2 0.5456 mu_rec nan | maxabs  47.8  printed 100.0  corrected 100.0
+seed   2 low_pi1    amp 0.425 gap/E 2.89 mu 0.1390 pi1 0.0031 pi2 0.3310 mu_rec nan | maxabs  99.8  printed  55.3  corrected 100.0
+seed   2 low_pi2    amp 0.625 gap/E 3.28 mu 0.2401 pi1 0.1128 pi2 0.1128 mu_rec 0.0467 | maxabs 100.0  printed 100.0  corrected  48.4
+seed   2 low_mu_rec amp 0.625 gap/E 3.28 mu 0.2401 pi1 0.1128 pi2 0.1128 mu_rec 0.0467 | maxabs 100.0  printed 100.0  corrected  48.4
+seed   3 low_mu     amp 0.425 gap/E 2.93 mu 0.0071 pi1 0.1152 pi2 0.5916 mu_rec nan | maxabs  79.6  printed 100.0  corrected 100.0
+seed   3 low_pi1    amp 0.550 gap/E 3.39 mu 0.0748 pi1 0.0030 pi2 0.4546 mu_rec 0.9867 | maxabs  97.1  printed  59.8  corrected 100.0
+seed   3 low_pi2    amp 0.850 gap/E 4.05 mu 0.1967 pi1 0.2032 pi2 0.2032 mu_rec 0.0031 | maxabs 100.0  printed 100.0  corrected  46.1
+seed   3 low_mu_rec amp 0.850 gap/E 4.05 mu 0.1967 pi1 0.2032 pi2 0.2032 mu_rec 0.0031 | maxabs 100.0  printed 100.0  corrected  46.1
+seed   4 low_mu     amp 0.350 gap/E 3.01 mu 0.0092 pi1 0.0029 pi2 0.5690 mu_rec 0.9897 | maxabs  37.0  printed  58.6  corrected 100.0
+seed   4 low_pi1    amp 0.350 gap/E 3.01 mu 0.0092 pi1 0.0029 pi2 0.5690 mu_rec 0.9897 | maxabs  37.0  printed  58.6  corrected 100.0
+seed   4 low_pi2    amp 0.675 gap/E 4.05 mu 0.2003 pi1 0.2128 pi2 0.2128 mu_rec 0.0446 | maxabs 100.0  printed 100.0  corrected  83.2
+seed   4 low_mu_rec amp 0.650 gap/E 4.01 mu 0.1912 pi1 0.2023 pi2 0.2155 mu_rec 0.0317 | maxabs 100.0  printed 100.0  corrected  85.0
+seed   5 low_mu     amp 0.450 gap/E 3.73 mu 0.0075 pi1 0.0739 pi2 0.5690 mu_rec nan | maxabs  35.9  printed 100.0  corrected 100.0
+seed   5 low_pi1    amp 0.525 gap/E 4.06 mu 0.0728 pi1 0.0009 pi2 0.4592 mu_rec nan | maxabs  98.6  printed  55.9  corrected 100.0
+seed   5 low_pi2    amp 0.775 gap/E 4.73 mu 0.2158 pi1 0.1734 pi2 0.1734 mu_rec 0.0425 | maxabs 100.0  printed 100.0  corrected  69.9
+seed   5 low_mu_rec amp 0.775 gap/E 4.73 mu 0.2158 pi1 0.1734 pi2 0.1734 mu_rec 0.0425 | maxabs 100.0  printed 100.0  corrected  69.9
+
+benchmark_table1b.csv written
