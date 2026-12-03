@@ -19,7 +19,10 @@ SYM = {'≥': 'geq', '≤': 'leq', '×': 'times', '≈': 'approx', '∈': 'in',
        '√': 'surd', '±': 'pm', '·': 'cdot', '∼': 'sim', '→': 'rightarrow'}
 BARE = {'ℝ': r'\mathbb{R}', '‖': r'\|'}
 MARK = re.compile(r'@@([A-Za-z]+[0-9X]*)@@')
-PULLABLE = re.compile(r'(@@[A-Za-z]+[0-9X]*@@|[A-Za-z])$')
+# The symbol that carries a script: a marker, or ONE letter standing alone. The
+# last letter of a word is not a symbol: "cm<sup>-1</sup>" and "Var<sub>i</sub>"
+# keep the word upright and attach the script to it.
+PULLABLE = re.compile(r'(@@[A-Za-z]+[0-9X]*@@|(?<![A-Za-z])[A-Za-z])$')
 
 
 def _tokenise(s):
@@ -146,7 +149,11 @@ def inline(s):
     s = re.sub(r'`([^`]+)`', stash, s)
     urls = []
     def stash_url(m):
-        urls.append(m.group(0)); return f"@@URL{len(urls)-1}@@"
+        u = m.group(0)
+        tail = ""
+        while u and u[-1] in ".,;:":              # sentence punctuation is not part of a URL
+            tail = u[-1] + tail; u = u[:-1]
+        urls.append(u); return f"@@URL{len(urls)-1}@@" + tail
     s = re.sub(r'https?://[^\s<>()\[\]]+', stash_url, s)   # verbatim, typeset with \url
     s = _tokenise(s)
     s = re.sub(r'\*\*([A-Za-z]{1,4})\*\*', r'@@MATRIX\1@@', s)

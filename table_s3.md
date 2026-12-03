@@ -1,4 +1,4 @@
-| Seed | Amplitude | μ<sub>4</sub> | τ | n<sub>+</sub> | n<sub>−</sub> | Surrogate | Full decomposition (Table 1b) |
+| Seed | Amplitude | μ<sub>4</sub> | τ | n<sub>+</sub> | n<sub>−</sub> | Surrogate | Full decomposition |
 |---|---|---|---|---|---|---|---|
 | 7 | 0.400 | 0.007 | 0.0133 | 8 | 3 | 80.1% | 80.3 ± 3.3% |
 | 42 | 0.425 | 0.006 | 0.0148 | 9 | 3 | 79.1% | 78.7 ± 2.6% |

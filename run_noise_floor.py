@@ -4,8 +4,8 @@ run_noise_floor.py -- one-shot regeneration of noise_floor.txt.
 Same computation as noise_floor() in run_benchmark.py (40 realisations of the
 zero-amplitude matrix, noise seed 99, concentration seed 7, mean fourth
 singular value), extracted so that the artefact regenerates without the full
-Table 1a run.  Also prints the ratio to the true operator norm
-||E||_2 = sigma (sqrt(n) + sqrt(m)) quoted in Section 3.3.
+primary-sweep run (run_benchmark.py).  Also prints the ratio to the true operator norm
+||E||_2 = sigma (sqrt(n) + sqrt(m)) quoted in the Implementation section.
 """
 import numpy as np
 from synthetic import realisation, NOISE_SD, N_OBS, N_CH

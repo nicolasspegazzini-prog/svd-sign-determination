@@ -3,9 +3,10 @@ b3_test.py -- seed 1, amplitude 0.350: why the maximum-magnitude agreement
 rate is 29.8%, well below the 50% of a random orientation.
 
 Tests the two competing extreme entries of the noiseless reference v4 over the
-SAME five noise streams x 400 realisations used for Table 1b, and records
+SAME five noise streams x 400 realisations used for the seven-seed
+replication (run_table1b.py), and records
 where the maximum of |v4| actually falls in each realisation.  All numbers
-quoted in Section 4.1 for this seed are the means over the five streams
+quoted in the simulation results for this seed are the means over the five streams
 printed at the end.
 
 tau is defined ONCE here (also imported by b3_test2.py):

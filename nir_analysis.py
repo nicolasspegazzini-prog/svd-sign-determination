@@ -43,7 +43,7 @@ def require_data(path):
             "The experimental datasets are not distributed with this repository; "
             "they are available from the author on reasonable request "
             "(nicolas.spegazzini@vtt.fi). Place the file next to the scripts and re-run. "
-            "All simulated results (Tables 1a-1c, S1-S4, Figure 2) regenerate without it.")
+            "All simulated results (the simulated tables and Figure 2) regenerate without it.")
 NK = 8
 REL_TOL = 0.20        # legacy ratio heuristic, reported for comparison only
 C_NOISE = 1.0         # a gap must exceed C * ||E||_2 to count as resolved
@@ -81,7 +81,7 @@ def load(path=MAT):
 
 def check_irreducible(A, tag):
     """
-    Section 2.2 requires X^T X to be irreducible, not merely non-negative.
+    The Theory section requires X^T X to be irreducible, not merely non-negative.
 
     The Perron eigenvector is strictly positive and unique only under
     irreducibility; without it the leading singular vector may be non-negative
@@ -102,12 +102,12 @@ def check_irreducible(A, tag):
             stack.extend(nb.tolist())
         return int(seen.sum())
 
-    # Section 2.2 states the condition as connectedness of the channel graph
+    # The Theory section states the condition as connectedness of the channel graph
     # TOGETHER WITH the absence of observations that are identically zero, and
     # applies the same argument to X X^T for u_1.  All three are asserted.
     zero_obs = int(np.sum(np.all(A == 0, axis=1)))
     assert zero_obs == 0, (
-        f"{tag}: {zero_obs} observation(s) identically zero. Section 2.2 "
+        f"{tag}: {zero_obs} observation(s) identically zero. The Theory section "
         "requires their absence; the Perron-Frobenius argument does not apply.")
     dead = int(np.sum(np.all(A == 0, axis=0)))
     G = np.abs(A.T @ A) > 0
@@ -115,12 +115,12 @@ def check_irreducible(A, tag):
     assert seen == G.shape[0], (
         f"{tag}: X^T X is reducible ({G.shape[0] - seen} channels "
         f"disconnected, {dead} identically zero). The Perron-Frobenius "
-        "argument of Section 2.2 does not apply.")
+        "argument of the Theory section does not apply.")
     H = np.abs(A @ A.T) > 0
     seen_obs = connected(H)
     assert seen_obs == H.shape[0], (
         f"{tag}: X X^T is reducible ({H.shape[0] - seen_obs} observations "
-        "disconnected); the argument of Section 2.2 for u_1 does not apply.")
+        "disconnected); the argument of the Theory section for u_1 does not apply.")
 
 
 def table(X, noise, nk=NK, C=C_NOISE):

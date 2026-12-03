@@ -1,4 +1,4 @@
-"""Assemble the arXiv LaTeX source from arxiv_sign_draft_v7.md.
+"""Assemble the LaTeX source of the manuscript from its Markdown master.
 
 Body prose is converted by convert.inline(). Equations, tables and figures are
 emitted from explicit rules here, because those are where an automatic converter
@@ -11,8 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from convert import inline
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MD = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'arxiv_sign_draft_v8c.md')
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'tex', 'sign_determination.tex')
+MD = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'asp_sign_draft_v9d.md')
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'tex', 'sign_conventions.tex')
 
 EQ = {
  '1': r'\mathbf{X}=\mathbf{U}\mathbf{S}\mathbf{V}^{\mathsf{T}}'
@@ -27,6 +27,15 @@ EQ = {
       r'\qquad\text{evaluated only when } s_{L}s_{R}<0',
 }
 
+# Width of each figure as a fraction of the text width. Figures 2 and 3 are
+# drawn for one journal column; at the full width of this page they would take
+# a page each.
+FIG_WIDTH = {'2': 0.70, '3': 0.70}
+# No section is numbered (secnumdepth 0 in the preamble), as in the journal. The
+# end-matter sections are starred as well, and so are their subsections.
+UNNUMBERED = ('Acknowledgments', 'Statements and Declarations', 'Code and data availability', 'References')
+SI_TITLE = 'Supplemental Material'
+
 PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -38,12 +47,16 @@ PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
 \captionsetup{labelsep=period}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage[hidelinks]{hyperref}
-\usepackage{cite}
+\usepackage[superscript,nomove]{cite}
+\renewcommand{\citepunct}{,}
+\makeatletter\renewcommand{\@biblabel}[1]{#1.}\makeatother
+\emergencystretch=1em
+\setcounter{secnumdepth}{0}
 \captionsetup{font=small,labelfont=bf}
 \setlength{\parskip}{0.4em}
 \setlength{\parindent}{0pt}
 \renewcommand{\arraystretch}{1.15}
-\title{\bfseries Limits of Sign Determination in Spectral Decomposition}
+\title{\bfseries @@TITLE@@}
 \author{Nicolas Spegazzini\\[2pt]
 \normalsize VTT Technical Research Centre of Finland Ltd.,
 Optical Sensing Systems,\\
@@ -82,13 +95,17 @@ def table_to_latex(block, label, caption, num):
 
 def main():
     md = open(MD).read()
+    m_title = re.search(r'^# (.+)$', md, re.M)
+    assert m_title, 'the manuscript must start with a level-1 heading carrying its title'
+    preamble = PREAMBLE.replace('@@TITLE@@', inline(m_title.group(1).strip()))
     md = md[md.index('## Abstract'):]
     refs_md = md[md.index('## References'):]
     md = md[:md.index('## References')]
 
-    body = [PREAMBLE]
+    body = [preamble]
     si_blocks = []
     in_si = False
+    in_unnumbered = False
     fig_no = 0
     blocks = md.split('\n\n')
     i = 0
@@ -109,17 +126,20 @@ def main():
             t = re.sub(r'^###\s*(\d+\.\d+)?\s*', '', b)
             if in_si:
                 si_blocks.append(r'\subsection*{' + inline(t) + '}')
+            elif in_unnumbered:
+                body.append(r'\subsection*{' + inline(t) + '}')
             else:
                 body.append(r'\subsection{' + inline(t) + '}')
             continue
         if b.startswith('<!--'):
             continue
-        if b.startswith('## Supplementary'):
+        if b.startswith(('## Supplemental', '## Supplementary')):
             in_si = True
             continue
         if b.startswith('## '):
             t = re.sub(r'^##\s*(\d+\.)?\s*', '', b)
-            if t in ('Acknowledgments', 'Code and data availability', 'References'):
+            in_unnumbered = t in UNNUMBERED
+            if in_unnumbered:
                 body.append(r'\section*{' + t + '}')
             else:
                 body.append(r'\section{' + inline(t) + '}')
@@ -135,7 +155,8 @@ def main():
             n = m.group(1)
             body.append('\n'.join([
                 r'\begin{figure}[htbp]', r'\centering',
-                r'\includegraphics[width=\textwidth]{figure' + n + '.png}',
+                r'\includegraphics[width=' + ('%g' % FIG_WIDTH[n] if n in FIG_WIDTH else '')
+                + r'\textwidth]{figure' + n + '.png}',
                 r'\caption{' + inline(m.group(2).replace('\n', ' ')) + '}',
                 r'\label{fig:' + n + '}', r'\end{figure}']))
             fig_no += 1
@@ -162,7 +183,7 @@ def main():
         body.append(r'\bibitem{' + key + '} ' + inline(refs[key]))
     body.append(r'\end{thebibliography}')
     if si_blocks:
-        body.append(r'\clearpage' + '\n' + r'\renewcommand{\thetable}{S\arabic{table}}' + '\n' + r'\setcounter{table}{0}' + '\n' + r'\section*{Supplementary Information}')
+        body.append(r'\clearpage' + '\n' + r'\renewcommand{\thetable}{S\arabic{table}}' + '\n' + r'\setcounter{table}{0}' + '\n' + r'\section*{' + SI_TITLE + '}')
         body.extend(si_blocks)
     print('citation order:', [k[1:] for k in order], ' uncited:', [k[1:] for k in uncited])
     body.append(r'\end{document}')

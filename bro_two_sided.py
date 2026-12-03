@@ -72,7 +72,7 @@ def pi_one_sided(Vt, X, k):
     return strength(sr, pr)
 
 
-# ---- names used from Section 4 onward; the originals stay as aliases --------
+# ---- names used from the Results section onward; the originals stay as aliases
 sign_bro_corrected = sign_bro          # erratum-corrected, two-sided
 sign_bro_printed = sign_one_sided      # 2008 Figure 3 as printed: degenerate
 

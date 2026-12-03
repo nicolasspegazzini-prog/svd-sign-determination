@@ -1,6 +1,6 @@
 """
 failure_cases.py -- seeded, deterministic demonstrations of the two failure
-tiers of the orientation protocol (Section 5).  Ruling 4, 24 Aug 2026.
+tiers of the orientation protocol (Discussion).  Ruling 4, 24 Aug 2026.
 
 TIER 1  a component that is not individually defined.  First-derivative
         preprocessing drives component 4 below the noise floor and below the
@@ -98,7 +98,7 @@ def main():
         extra = f"   (left mode wins reconciliation {lw:.1f} +- {lwsd:.1f} %)" if name.startswith("Bro corrected") else ""
         print(f"  {name:28s}: {m:5.1f} +- {sd:.1f} %   ({len(NOISE_SEEDS)} seeds x {N_REAL}){extra}")
         if name.startswith("Bro corrected"):
-            rows.append(dict(tier=2, case="Seed 2, amplitude 0.625 (Table 1b)", matrix=f"{X0.shape[0]} × {X0.shape[1]}",
+            rows.append(dict(tier=2, case="Seed 2, amplitude 0.625", matrix=f"{X0.shape[0]} × {X0.shape[1]}",
                              defined=d["defined"], s_over_E=d["s_over_E"], gap_over_E=d["gap_over_E"],
                              pi2=d["pi2"], mu_rec=d["mu_rec"], bro_corrected_mean=m, bro_corrected_sd=sd))
 

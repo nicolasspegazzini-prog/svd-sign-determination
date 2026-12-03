@@ -1,5 +1,5 @@
 """
-run_sweep.py -- Table 1, panel (c): the full amplitude sweep for two
+run_sweep.py -- the mechanism sweep: the full amplitude sweep for two
 concentration seeds, tracking the two projection sums separately.
 
 Shows WHICH quantity drives each rule's failure:

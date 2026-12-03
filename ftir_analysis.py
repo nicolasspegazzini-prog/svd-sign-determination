@@ -26,7 +26,7 @@ def require_data(path):
             "The experimental datasets are not distributed with this repository; "
             "they are available from the author on reasonable request "
             "(nicolas.spegazzini@vtt.fi). Place the file next to the scripts and re-run. "
-            "All simulated results (Tables 1a-1c, S1-S4, Figure 2) regenerate without it.")
+            "All simulated results (the simulated tables and Figure 2) regenerate without it.")
 NK = 8
 C_NOISE = 1.0    # a gap must exceed C * ||E||_2 for a component to be resolved
 SIGMA_RANKS = (2, 3, 4, 5, 6, 8, 10, 12)   # truncations profiled; no single value is adopted

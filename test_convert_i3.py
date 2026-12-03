@@ -31,10 +31,24 @@ url_cases = {
                  r"\url{https://se.mathworks.com/matlabcentral/fileexchange/22118-sign-correction-in-svd-and-pca}"),
     "url with underscore and percent": ("at https://scikit-learn.org/stable/whats_new/v1.5.html (accessed 2 September 2026).",
                  r"\url{https://scikit-learn.org/stable/whats_new/v1.5.html} (accessed 2 September 2026)."),
+    "url ending a sentence": ("available at https://github.com/nicolasspegazzini-prog/svd-sign-determination. A literal port",
+                 r"\url{https://github.com/nicolasspegazzini-prog/svd-sign-determination}. A literal port"),
 }
 for name, (src, want) in url_cases.items():
     got = inline(src); ok = want in got and "\\_" not in got.split("\\url")[1].split("}")[0]
     print(f"{'PASS' if ok else 'FAIL'}  {name:55s} {got}")
     if not ok: raise SystemExit(1)
+# Scripts attached to a word: the word stays upright, only a lone symbol is set in math
+script_cases = {
+    "unit with exponent":      ("between 1803 and 600 cm<sup>−1</sup>, arranged", "600 cm$^{-1}$, arranged"),
+    "word with subscript":     ("noise of variance Var<sub>i</sub> at each entry", "variance Var$_{i}$ at each entry"),
+    "lone symbol":             ("values s<sub>k</sub> decrease", "values $s_{k}$ decrease"),
+    "symbol after a matrix":   ("**X****v**<sub>k</sub> and", r"$\mathbf{X}\mathbf{v}_{k}$ and"),
+    "greek symbol":            ("margin μ<sub>rec</sub> rises", r"margin $\mu _{\mathrm{rec}}$ rises"),
+}
+for name, (src, want) in script_cases.items():
+    got = inline(src); ok = want in got
+    fail += not ok
+    print(f"{'PASS' if ok else 'FAIL'}  {name:55s} {got}")
 print("ALL PASS" if not fail else f"{fail} FAILURES")
 raise SystemExit(fail)

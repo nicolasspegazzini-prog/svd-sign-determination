@@ -1,8 +1,8 @@
 """
-b3_test2.py -- Table S3: lobe-flatness mechanism at the low-mu point of all
-seven concentration seeds.
+b3_test2.py -- lobe-flatness mechanism at the low-mu point of all seven
+concentration seeds (the lobe-flatness table of the supplement).
 
-For each seed, at the amplitude minimising mu_4 (the Table 1b low-mu point):
+For each seed, at the amplitude minimising mu_4 (the low-mu point of the seven-seed replication):
     n+, n-      number of entries of the noiseless reference v4 within tau of
                 its positive and negative extreme, tau = sigma/s_4 (b3_test.py)
     surrogate   P(maximum-magnitude rule selects the positive lobe) when the
@@ -10,8 +10,8 @@ For each seed, at the amplitude minimising mu_4 (the Table 1b low-mu point):
                 noise of the first-order per-entry variance (first_order_sd in
                 b3_test.py), 20 000 draws, NO decomposition performed
     full SVD    the same probability from the full pipeline: noisy matrices
-                decomposed, five streams x 400 realisations, as in Table 1b
-    agreement   the Table 1b agreement rate, recomputed in the same loop
+                decomposed, five streams x 400 realisations, as in the replication
+    agreement   the agreement rate of the replication, recomputed in the same loop
 Writes table_s3.csv and table_s3.md (markdown rows for the manuscript).
 """
 import numpy as np, pandas as pd
@@ -58,7 +58,7 @@ def main():
     # full_svd and agreement coincide by construction (the reference is oriented
     # with its positive lobe selected); asserted, and one column is printed.
     assert all(abs(r["full_svd"] - r["agreement"]) < 1e-9 for r in rows)
-    md = ["| Seed | Amplitude | μ<sub>4</sub> | τ | n<sub>+</sub> | n<sub>−</sub> | Surrogate | Full decomposition (Table 1b) |",
+    md = ["| Seed | Amplitude | μ<sub>4</sub> | τ | n<sub>+</sub> | n<sub>−</sub> | Surrogate | Full decomposition |",
           "|---|---|---|---|---|---|---|---|"]
     for r in rows:
         md.append(f"| {r['seed']} | {r['amp']:.3f} | {r['mu']:.3f} | {r['tau']:.4f} | {r['n_plus']} | {r['n_minus']} | "

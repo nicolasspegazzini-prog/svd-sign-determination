@@ -1,5 +1,5 @@
 """
-synthetic.py -- seeded generator for the simulated dataset of Section 4.1.
+synthetic.py -- seeded generator for the simulated dataset (Methods, "Simulated data").
 X has shape (60 observations, 256 channels).  Reproduces Table 1 exactly.
 """
 import numpy as np

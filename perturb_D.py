@@ -2,14 +2,15 @@
 perturb_D.py -- does a low reconciliation margin on REAL data actually make the
 orientation unreproducible?
 
-Table 1b and the sweeps establish that the erratum-corrected rule fails as
+The seven-seed replication and the sweeps establish that the erratum-corrected
+rule fails as
 mu_rec -> 0 on simulated data.  Three experimental components sit inside that
 regime: FTIR k = 4 (mu_rec = 0.056), D k = 4 (0.009) and D k = 6 (0.030).
 Whether they actually degrade is a separate question from whether they sit in
 the regime, and it must be measured rather than inferred.
 
 Method: perturb the experimental matrix itself with Gaussian noise at each of
-the two sigma estimates of Section 3.3, redecompose, and record how often each
+the two sigma estimates of the Implementation section, redecompose, and record how often each
 rule reproduces the orientation it assigns to the unperturbed matrix.
 
 The point of running both sigma values is that this is the one conclusion in
@@ -40,7 +41,7 @@ def require_data(path):
             "The experimental datasets are not distributed with this repository; "
             "they are available from the author on reasonable request "
             "(nicolas.spegazzini@vtt.fi). Place the file next to the scripts and re-run. "
-            "All simulated results (Tables 1a-1c, S1-S4, Figure 2) regenerate without it.")
+            "All simulated results (the simulated tables and Figure 2) regenerate without it.")
 RANK_FOR_SIGMA = 3          # r/n well inside the admissible range for both matrices
 N_REAL = 300
 SEEDS = (11, 22, 33)

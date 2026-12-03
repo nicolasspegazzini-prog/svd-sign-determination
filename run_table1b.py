@@ -1,5 +1,5 @@
 """
-run_table1b.py -- Table 1, panel (b): the failure pattern across SEVEN
+run_table1b.py -- the seven-seed replication: the failure pattern across SEVEN
 independent concentration matrices (ruling 2, 24 Aug 2026).
 
 For each concentration seed the amplitude sweep 0.30-1.00 (29 points) is
